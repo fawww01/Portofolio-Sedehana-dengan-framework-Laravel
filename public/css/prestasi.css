@@ -1,0 +1,650 @@
+/* === RESET === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* === BODY === */
+body {
+  background: radial-gradient(circle at top left, #0c111b, #111827);
+  color: #f9f9f9;
+  overflow-x: hidden;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+body.light-mode {
+  background: linear-gradient(135deg, #f7f7f7, #e2e2e2);
+  color: #111;
+}
+
+/* === HEADER === */
+header.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 12px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(15, 20, 30, 0.6);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+  z-index: 100;
+  transition: 0.4s ease;
+}
+body.light-mode header.navbar {
+  background: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffd700;
+}
+
+/* === NAV === */
+nav {
+  display: flex;
+  gap: 25px;
+}
+nav a {
+  text-decoration: none;
+  color: #f1f1f1;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background: #ffd700;
+  transition: width 0.3s;
+}
+nav a:hover::after {
+  width: 100%;
+}
+body.light-mode nav a {
+  color: #222;
+}
+
+/* === THEME TOGGLE === */
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  transition: transform 0.3s ease;
+}
+.theme-toggle:hover {
+  transform: rotate(15deg);
+}
+.theme-toggle .sun {
+  display: none;
+}
+body.light-mode .theme-toggle .sun {
+  display: inline;
+}
+body.light-mode .theme-toggle .moon {
+  display: none;
+}
+
+/* === SECTION === */
+.prestasi-section {
+  padding: 120px 10% 80px;
+  text-align: center;
+}
+.prestasi-section h2 {
+  font-size: 2.5rem;
+  color: #ffd700;
+  margin-bottom: 70px;
+  text-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+}
+
+/* === TIMELINE === */
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  background: linear-gradient(to bottom, transparent, #ffd700, transparent);
+  border-radius: 10px;
+  animation: glowline 4s infinite alternate;
+}
+@keyframes glowline {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+.timeline-item {
+  position: relative;
+  width: 45%;
+  padding: 25px 30px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.timeline-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(255, 215, 0, 0.3);
+}
+
+.timeline-item.left { align-self: flex-start; text-align: right; }
+.timeline-item.right { align-self: flex-end; text-align: left; }
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffd700;
+  box-shadow: 0 0 20px #ffd700;
+}
+.timeline-item.left::before { right: -60px; }
+.timeline-item.right::before { left: -60px; }
+
+.timeline-year {
+  position: absolute;
+  top: 10px;
+  color: #ffd700;
+  font-weight: 600;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid #ffd700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: 0.3s ease;
+}
+.timeline-item.left .timeline-year { right: -140px; }
+.timeline-item.right .timeline-year { left: -140px; }
+.timeline-item:hover .timeline-year {
+  background: #ffd700;
+  color: #111;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* === CONTENT === */
+.timeline-content img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+}
+.timeline-item:hover img {
+  transform: scale(1.03);
+}
+.timeline-content h3 {
+  color: #ffd700;
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+.timeline-content p {
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+body.light-mode .timeline-item {
+  background: rgba(255, 255, 255, 0.85);
+}
+body.light-mode .timeline-content p {
+  color: #333;
+}
+
+/* === FOOTER === */
+footer {
+  text-align: center;
+  padding: 35px;
+  font-size: 0.9rem;
+  background: rgba(15, 20, 30, 0.7);
+  border-top: 1px solid rgba(255, 215, 0, 0.3);
+}
+body.light-mode footer {
+  background: rgba(255, 255, 255, 0.8);
+  color: #111;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .timeline::before { left: 20px; }
+  .timeline-item { width: 100%; text-align: left; }
+  .timeline-item::before { left: -40px !important; }
+  .timeline-year { left: -100px !important; }
+}
+
+body {
+  background: #0d1117;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+h1 {
+  margin: 30px 0;
+  color: #ffd700;
+}
+
+/* === Tombol Album === */
+.album-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.album-buttons button {
+  background: #1e293b;
+  color: #ffd700;
+  border: 2px solid #ffd700;
+  border-radius: 25px;
+  padding: 10px 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.album-buttons button:hover,
+.album-buttons button.active {
+  background: #ffd700;
+  color: #0d1117;
+}
+
+/* === Grid Album === */
+.gallery {
+  display: none;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  padding: 20px;
+  max-width: 1100px;
+  margin: auto;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.gallery.active {
+  display: grid;
+}
+
+.gallery img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.gallery img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+/* === LIGHTBOX === */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.4s ease;
+  z-index: 1000;
+}
+.lightbox.show {
+  opacity: 1;
+  visibility: visible;
+}
+.lightbox img {
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+
+/* === THEME TOGGLE === */
+.theme-toggle {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 999;
+}
+#theme-btn {
+  background: gold;
+  color: #111;
+  border: none;
+  border-radius: 50%;
+  padding: 10px 12px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+#theme-btn:hover {
+  transform: rotate(20deg) scale(1.1);
+}
+
+/* === LIGHT MODE === */
+body.light-mode {
+  background: #f5f5f5;
+  color: #222;
+}
+body.light-mode .project-card {
+  background: #fff;
+  color: #222;
+}
+body.light-mode .btn {
+  background: #111;
+  color: #fff;
+}
+
+
+/* Animasi Transisi */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Nonaktifkan seleksi */
+body, html {
+  user-select: none;
+}
+
+/* === SECTION MAGANG === */
+.magang-section {
+  padding: 80px 5%;
+  text-align: center;
+  background: var(--bg-section);
+  transition: background 0.3s ease;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  color: var(--gold);
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+.magang-buttons {
+  margin-bottom: 30px;
+}
+
+.magang-buttons button {
+  background: transparent;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  margin: 0 8px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.magang-buttons button.active,
+.magang-buttons button:hover {
+  background: var(--gold);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.gallery-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.gallery {
+  display: none;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 15px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.gallery.active {
+  display: grid;
+  opacity: 1;
+}
+
+.gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+/* mode terang */
+body.light-mode .magang-section {
+  background: #fdfdfd;
+}
+
+/* === SERTIFIKAT === */
+.sertifikat-section {
+  padding: 80px 10%;
+  background: linear-gradient(145deg, #111827, #1e293b);
+  text-align: center;
+}
+
+.sertifikat-section h2 {
+  color: #ffd700;
+  font-size: 2.3rem;
+  margin-bottom: 40px;
+  text-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+}
+
+.sertifikat-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  justify-items: center;
+}
+
+.sertifikat-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 20px;
+  overflow: hidden;
+  max-width: 320px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(255, 215, 0, 0.1);
+  position: relative;
+}
+
+.sertifikat-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+}
+
+.sertifikat-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  filter: brightness(0.9);
+  transition: filter 0.3s ease;
+}
+
+.sertifikat-card:hover img {
+  filter: brightness(1.1);
+}
+
+.sertif-info {
+  padding: 15px;
+}
+
+.sertif-info h3 {
+  color: #ffd700;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.sertif-info p {
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+/* Animasi hover sertifikat */
+.sertifikat-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.15), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.sertifikat-card:hover::after {
+  opacity: 1;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .magang-section, .sertifikat-section {
+    padding: 60px 5%;
+  }
+  .sertifikat-card img {
+    height: 180px;
+  }
+}
+
+body {
+  user-select: none; /* mencegah blok teks */
+}
+
+
+/* === ANTI SCREENSHOT === */
+#blur-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(30px) brightness(0.3);
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  transition: all 0.5s ease;
+}
+
+#blur-overlay.active {
+  display: flex;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.blur-message {
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid #d4af37;
+  border-radius: 20px;
+  padding: 40px 50px;
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+}
+
+.blur-message h2 {
+  color: #d4af37;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.blur-message p {
+  color: #ddd;
+  font-size: 16px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* === MODE MALAM / SIANG === */
+.theme-toggle {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: #d4af37; /* gold */
+  color: #000;
+  font-size: 1.6rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s ease;
+  z-index: 1000;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1) rotate(10deg);
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.6);
+}
+
+/* Animasi rotasi saat berganti tema */
+body.theme-transition * {
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* === MODE SIANG === */
+body.light-mode {
+  background: #f8f8f8;
+  color: #1e1e1e;
+}
+
+body.light-mode .navbar {
+  background: #fff;
+  color: #000;
+}
+
+body.light-mode .card {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .section-title {
+  color: #c19b2e;
+}
+
+/* Ganti warna tombol di mode siang */
+body.light-mode .theme-toggle {
+  background: #1e1e1e;
+  color: #fff;
+}
